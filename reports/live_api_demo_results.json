@@ -1,0 +1,225 @@
+{
+  "checkpoint": "/kaggle/input/datasets/vovochyyyk/bank-decider-0-8b/Bank_Decider_0.8B_results/Bank_Decider_0.8b_results/r32_a16",
+  "valid": {
+    "methodychka_example": {
+      "model": "Qwen3.5-0.8B/r32_a16",
+      "answers": {
+        "department": {
+          "type": "choice",
+          "choice": "billing",
+          "probabilities": {
+            "billing": 0.89384526014328,
+            "technical": 0.027808902785182,
+            "sales": 0.013101592659950256,
+            "other": 0.06524411588907242
+          },
+          "confidence": 0.89384526014328
+        },
+        "frustration": {
+          "type": "score",
+          "score": 0.8574441373348236,
+          "confidence": 0.48374855518341064,
+          "probabilities": {
+            "0": 0.48374855518341064,
+            "1": 0.1750589907169342,
+            "2": 0.3411925733089447
+          },
+          "legend": {
+            "0": "Спокійний, нейтральний тон",
+            "1": "Помірне невдоволення",
+            "2": "Сильне роздратування або погрози піти"
+          }
+        },
+        "wants_refund": {
+          "type": "noul",
+          "noul": 0.46580788493156433
+        }
+      },
+      "usage": {
+        "input_tokens": 357,
+        "output_tokens": 0
+      }
+    },
+    "new_keys_order_a": {
+      "model": "Qwen3.5-0.8B/r32_a16",
+      "answers": {
+        "route_custom": {
+          "type": "choice",
+          "choice": "payment_tracking",
+          "probabilities": {
+            "app_problem": 0.001311162835918367,
+            "payment_tracking": 0.9974316954612732,
+            "need_receipt": 0.0012571165570989251
+          },
+          "confidence": 0.9974316954612732
+        },
+        "urgency": {
+          "type": "score",
+          "score": 0.8841570615768433,
+          "confidence": 0.46578919887542725,
+          "probabilities": {
+            "0": 0.46578919887542725,
+            "1": 0.1842646598815918,
+            "2": 0.34994620084762573
+          },
+          "legend": {
+            "0": "Спокійний, нейтральний тон",
+            "1": "Помірне невдоволення",
+            "2": "Сильне роздратування або погрози піти"
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 196,
+        "output_tokens": 0
+      }
+    },
+    "new_keys_order_b_permuted": {
+      "model": "Qwen3.5-0.8B/r32_a16",
+      "answers": {
+        "route_custom": {
+          "type": "choice",
+          "choice": "payment_tracking",
+          "probabilities": {
+            "need_receipt": 0.0016311132349073887,
+            "payment_tracking": 0.9973920583724976,
+            "app_problem": 0.0009767294395714998
+          },
+          "confidence": 0.9973920583724976
+        },
+        "urgency": {
+          "type": "score",
+          "score": 0.8841570615768433,
+          "confidence": 0.46578919887542725,
+          "probabilities": {
+            "0": 0.46578919887542725,
+            "1": 0.1842646598815918,
+            "2": 0.34994620084762573
+          },
+          "legend": {
+            "0": "Спокійний, нейтральний тон",
+            "1": "Помірне невдоволення",
+            "2": "Сильне роздратування або погрози піти"
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 196,
+        "output_tokens": 0
+      }
+    },
+    "unauthorized_card_case": {
+      "model": "Qwen3.5-0.8B/r32_a16",
+      "answers": {
+        "category": {
+          "type": "choice",
+          "choice": "unauthorized_tx",
+          "probabilities": {
+            "unauthorized_tx": 0.8735395073890686,
+            "fees_fx": 0.06001237407326698,
+            "card_delivery": 0.0664481520652771
+          },
+          "confidence": 0.8735395073890686
+        },
+        "frustration": {
+          "type": "score",
+          "score": 0.021349020767956972,
+          "confidence": 0.9867575168609619,
+          "probabilities": {
+            "0": 0.9867575168609619,
+            "1": 0.005136155057698488,
+            "2": 0.008106432855129242
+          },
+          "legend": {
+            "0": "Немає явного невдоволення",
+            "1": "Помірне невдоволення",
+            "2": "Сильне невдоволення"
+          }
+        },
+        "unknown_operation": {
+          "type": "noul",
+          "noul": 0.4549114406108856
+        }
+      },
+      "usage": {
+        "input_tokens": 314,
+        "output_tokens": 0
+      }
+    }
+  },
+  "invalid": {
+    "empty_choice_criteria": {
+      "status_code": 422,
+      "detail": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "questions",
+              "department",
+              "choice",
+              "criteria"
+            ],
+            "msg": "Value error, choice criteria must contain between 2 and 12 options.",
+            "input": {},
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    },
+    "empty_score_criteria": {
+      "status_code": 422,
+      "detail": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "questions",
+              "frustration",
+              "score",
+              "criteria"
+            ],
+            "msg": "Value error, score criteria must contain between 2 and 12 levels.",
+            "input": [],
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    },
+    "unknown_question_type": {
+      "status_code": 422,
+      "detail": {
+        "detail": [
+          {
+            "type": "union_tag_invalid",
+            "loc": [
+              "body",
+              "questions",
+              "rank_me"
+            ],
+            "msg": "Input tag 'ranking' found using 'type' does not match any of the expected tags: 'choice', 'score', 'noul'",
+            "input": {
+              "type": "ranking",
+              "instructions": "Відсортуй",
+              "criteria": [
+                "A",
+                "B"
+              ]
+            },
+            "ctx": {
+              "discriminator": "'type'",
+              "tag": "ranking",
+              "expected_tags": "'choice', 'score', 'noul'"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

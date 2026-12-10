@@ -1,0 +1,33 @@
+# Virtual environments & caches
+.venv/
+systemone_api/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large local archives, weights, raw datasets & scratch files (hosted on Hugging Face)
+*.zip
+*.pt
+*.safetensors
+*.docx
+/data/
+/Bank_Decider_0.8b_results/
+/banking77_uk.jsonl
+/translation_info.json
+/scenarios.txt
+/challenge.tsv
+/build_data.py
+/train.py
+/requirements-kaggle.txt
+
+# Keep notebooks cleanly under notebooks/ and reports under reports/
+/Bank_Decider_0.8B.ipynb
+/Bank_Decider_2B.ipynb
+/Bank_Decider_Evaluation.ipynb
+/Bank_Decider_Kaggle.ipynb
+/systemone_api/Bank_Decider_SystemOne_Kaggle.ipynb
+/systemone_api/calibration_report.md
+/systemone_api/live_api_demo_results.json
+/systemone_api/generate_calibration_report.py
+/systemone_api/README.md

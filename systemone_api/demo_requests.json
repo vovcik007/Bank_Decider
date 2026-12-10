@@ -1,0 +1,172 @@
+{
+  "valid_requests": [
+    {
+      "name": "methodychka_example",
+      "description": "Запит із методички: choice (department), score (frustration), noul (wants_refund)",
+      "payload": {
+        "model": "jev-latest",
+        "state": "Вітаю! З мене двічі списали оплату за місячну підписку. Поверніть, будь ласка, зайве. Акаунт працює нормально, але я вже третій день не можу до вас додзвонитися.",
+        "questions": {
+          "department": {
+            "type": "choice",
+            "instructions": "Яка команда має обробити цей запит?",
+            "criteria": {
+              "billing": "Рахунки, оплати, повернення коштів",
+              "technical": "Баги, збої, помилки системи",
+              "sales": "Ціни, нові контракти",
+              "other": "Усе інше"
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "instructions": "Наскільки клієнт роздратований?",
+            "criteria": [
+              "Спокійний, нейтральний тон",
+              "Помірне невдоволення",
+              "Сильне роздратування або погрози піти"
+            ]
+          },
+          "wants_refund": {
+            "type": "noul",
+            "instructions": "Клієнт явно просить повернути кошти?"
+          }
+        }
+      }
+    },
+    {
+      "name": "new_keys_order_a",
+      "description": "Запит із новими ключами (за мотивами example_request.json) і додатковим score",
+      "payload": {
+        "model": "jev-latest",
+        "state": "Платіж сестра відправила ще зранку, у мене його досі немає.",
+        "questions": {
+          "route_custom": {
+            "type": "choice",
+            "instructions": "Яка основна мета звернення?",
+            "criteria": {
+              "app_problem": "Клієнт має проблему зі входом або роботою застосунку",
+              "payment_tracking": "Клієнт хоче з’ясувати статус переказу, який не отримав",
+              "need_receipt": "Клієнт хоче отримати довідку або виписку"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "Наскільки клієнт роздратований?",
+            "criteria": [
+              "Спокійний, нейтральний тон",
+              "Помірне невдоволення",
+              "Сильне роздратування або погрози піти"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "new_keys_order_b_permuted",
+      "description": "Той самий запит, але варіанти у choice переставлені в іншому порядку",
+      "payload": {
+        "model": "jev-latest",
+        "state": "Платіж сестра відправила ще зранку, у мене його досі немає.",
+        "questions": {
+          "route_custom": {
+            "type": "choice",
+            "instructions": "Яка основна мета звернення?",
+            "criteria": {
+              "need_receipt": "Клієнт хоче отримати довідку або виписку",
+              "payment_tracking": "Клієнт хоче з’ясувати статус переказу, який не отримав",
+              "app_problem": "Клієнт має проблему зі входом або роботою застосунку"
+            }
+          },
+          "urgency": {
+            "type": "score",
+            "instructions": "Наскільки клієнт роздратований?",
+            "criteria": [
+              "Спокійний, нейтральний тон",
+              "Помірне невдоволення",
+              "Сильне роздратування або погрози піти"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "unauthorized_card_case",
+      "description": "Звернення про невідому операцію з перевіркою choice + score + noul",
+      "payload": {
+        "model": "jev-latest",
+        "state": "Щойно прийшло сповіщення про списання 4500 грн в інтернет-магазині, але я нічого не купував і картку не передавав! Терміново заблокуйте!",
+        "questions": {
+          "category": {
+            "type": "choice",
+            "instructions": "Яка основна причина звернення?",
+            "criteria": {
+              "unauthorized_tx": "Невідоме або шахрайське списання без згоди клієнта",
+              "fees_fx": "Комісія або курс конвертації",
+              "card_delivery": "Доставка або перевипуск нової картки"
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "instructions": "Який рівень явно вираженого невдоволення?",
+            "criteria": [
+              "Немає явного невдоволення",
+              "Помірне невдоволення",
+              "Сильне невдоволення"
+            ]
+          },
+          "unknown_operation": {
+            "type": "noul",
+            "instructions": "Чи стверджує клієнт, що не здійснював зазначену операцію?"
+          }
+        }
+      }
+    }
+  ],
+  "invalid_requests": [
+    {
+      "name": "empty_choice_criteria",
+      "expected_status": 422,
+      "payload": {
+        "model": "jev-latest",
+        "state": "Тестове звернення клієнта.",
+        "questions": {
+          "department": {
+            "type": "choice",
+            "instructions": "Яка команда?",
+            "criteria": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "empty_score_criteria",
+      "expected_status": 422,
+      "payload": {
+        "model": "jev-latest",
+        "state": "Тестове звернення клієнта.",
+        "questions": {
+          "frustration": {
+            "type": "score",
+            "instructions": "Рівень?",
+            "criteria": []
+          }
+        }
+      }
+    },
+    {
+      "name": "unknown_question_type",
+      "expected_status": 422,
+      "payload": {
+        "model": "jev-latest",
+        "state": "Тестове звернення клієнта.",
+        "questions": {
+          "rank_me": {
+            "type": "ranking",
+            "instructions": "Відсортуй",
+            "criteria": ["A", "B"]
+          }
+        }
+      }
+    }
+  ]
+}
