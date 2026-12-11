@@ -67,18 +67,18 @@ def classify(model, collator, request, device, temperature=1.0):
 
 
 def read_interactive_request() -> dict | None:
-    print("\n--- Новий запит (порожній рядок для виходу) ---")
-    state = input("Звернення клієнта: ").strip()
+    print("\n--- New request (empty message to exit) ---")
+    state = input("Customer message (state): ").strip()
     if not state:
         return None
-    question = input("Критерій / запитання [Яка основна мета звернення?]: ").strip()
+    question = input("Question / criterion [Яка основна мета звернення?]: ").strip()
     if not question:
         question = "Яка основна мета звернення?"
-    print("Вводь варіанти у форматі 'ключ: опис' (мінімум 2, порожній рядок завершує введення).")
-    print("Натисни Enter одразу без введення, щоб використати noul (true: Так / false: Ні).")
+    print("Enter options as 'key: description' (2-12 options, empty line to finish).")
+    print("Press Enter immediately to use binary noul (true: Так / false: Ні).")
     options = []
     while len(options) < 12:
-        line = input(f"Варіант {len(options) + 1}: ").strip()
+        line = input(f"Option {len(options) + 1}: ").strip()
         if not line:
             break
         if ":" in line:
@@ -87,7 +87,7 @@ def read_interactive_request() -> dict | None:
         else:
             key, desc = f"opt_{len(options) + 1}", line
         if not key or not desc:
-            print("Ключ і опис не можуть бути порожніми.")
+            print("Key and description cannot be empty.")
             continue
         options.append({"key": key, "description": desc})
     if not options:

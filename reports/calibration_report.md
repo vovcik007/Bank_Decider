@@ -1,20 +1,20 @@
-# Звіт із калібрування та оцінювання (Крок 4)
+# Calibration & Evaluation Report (Step 4)
 
-Джерело: результати `Bank_Decider_Evaluation.ipynb` (`bank_decider_eval.zip`).
-Температуру підібрано на калібрувальній вибірці (окремі групи `validation`) за мінімізацією NLL і збережено в `model.json` відповідних чекпойнтів.
+Source: `Bank_Decider_Evaluation.ipynb` (`bank_decider_eval.zip`).
+Temperature `T` was fitted on the held-out calibration subset of `validation` by minimizing NLL and saved in `model.json` for each checkpoint.
 
-## 1. Обрані чекпойнти (за validation NLL до калібрування)
+## 1. Selected Checkpoints (by Raw Validation NLL)
 
-| Чекпойнт | Base | Rank | Alpha | Val Accuracy | Val NLL (raw) | Підібрана T |
+| Checkpoint | Base | Rank | Alpha | Val Accuracy | Val NLL (raw) | Fitted T |
 |---|---|---:|---:|---:|---:|---:|
 | `1:Qwen3.5-2B/r2_a4` | `Qwen/Qwen3.5-2B` | 2 | 4 | 0.8978 | 0.7985 | 2.8184 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | `Qwen/Qwen3.5-0.8B` | 32 | 16 | 0.8116 | 1.4519 | 2.3714 |
 
-## 2. Метрики до (`raw`, T=1.0) та після калібрування (`calibrated`)
+## 2. Metrics Before (`raw`, T=1.0) and After Calibration (`calibrated`)
 
-Для `score` (`frustration`) калібруємо правильність найімовірнішого рівня, а `score_mae` вимірює якість очікуваної оцінки `Σ(i × P(i))`.
+For `score` (`frustration`), temperature scaling calibrates the probability of the most likely level, while `score_mae` measures the quality of the expected score `Σ(i × P(i))`.
 
-| Чекпойнт | Split | Task | Mode | N | Accuracy | NLL | Brier | ECE | Score MAE | Gen Tokens |
+| Checkpoint | Split | Task | Mode | N | Accuracy | NLL | Brier | ECE | Score MAE | Gen Tokens |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | `1:Qwen3.5-2B/r2_a4` | test | `all` | raw | 902 | 0.8060 | 2.1960 | 0.3580 | 0.1665 | 0.5831 | 0 |
 | `1:Qwen3.5-2B/r2_a4` | test | `all` | calibrated | 902 | 0.8060 | 0.8909 | 0.3281 | 0.1197 | 0.5819 | 0 |
@@ -34,8 +34,8 @@
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `all` | calibrated | 902 | 0.7894 | 1.0948 | 0.3744 | 0.1397 | 0.6662 | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `frustration` | raw | 366 | 0.6667 | 4.8086 | 0.6661 | 0.3337 | 0.6668 | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `frustration` | calibrated | 366 | 0.6667 | 2.0372 | 0.6533 | 0.3259 | 0.6662 | 0 |
-| `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `route` | raw | 480 | 0.8812 | 0.6086 | 0.1849 | 0.0625 | — | 0 |
-| `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `route` | calibrated | 480 | 0.8812 | 0.4686 | 0.1799 | 0.0489 | — | 0 |
+| `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `route` | raw | 480 | 0.8813 | 0.6086 | 0.1849 | 0.0625 | — | 0 |
+| `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `route` | calibrated | 480 | 0.8813 | 0.4686 | 0.1799 | 0.0489 | — | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `unknown_operation` | raw | 28 | 0.9643 | 0.0778 | 0.0511 | 0.0226 | — | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `unknown_operation` | calibrated | 28 | 0.9643 | 0.1209 | 0.0648 | 0.0613 | — | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | test | `explicit_refund` | raw | 28 | 0.6429 | 0.7667 | 0.5449 | 0.2782 | — | 0 |
@@ -45,21 +45,21 @@
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | challenge_uk | `route` | raw | 24 | 0.4583 | 2.0371 | 0.7075 | 0.3304 | — | 0 |
 | `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16` | challenge_uk | `route` | calibrated | 24 | 0.4583 | 1.4489 | 0.5588 | 0.2144 | — | 0 |
 
-### Спостереження щодо ефекту калібрування на тесті
+### Observations on Test Calibration Effect
 
-- На загальному тесті (`test / all`, N=902) та на `challenge_uk` (N=24) калібрування суттєво покращило NLL, Brier score та ECE для обох моделей:
+- Across the overall test set (`test / all`, N=902) and `challenge_uk` (N=24), calibration substantially improved NLL, Brier score, and ECE for both models:
   - **Qwen3.5-2B (`r2_a4`, T=2.8184)**: test NLL `2.1960 → 0.8909`, Brier `0.3580 → 0.3281`, ECE `0.1665 → 0.1197`; `frustration` MAE `0.5831 → 0.5819`.
   - **Qwen3.5-0.8B (`r32_a16`, T=2.3714)**: test NLL `2.3013 → 1.0948`, Brier `0.3872 → 0.3744`, ECE `0.1760 → 0.1397`; `frustration` MAE `0.6668 → 0.6662`.
-- **Де калібрування не покращило метрики на тесті**: на малих бінарних підзадачах (`n=28`), де модель уже мала високу точність і низький початковий NLL, глобальна температура `T > 2` розмила впевненість і погіршила NLL/Brier/ECE:
-  - `Qwen3.5-2B/r2_a4` на `unknown_operation`: NLL `0.1456 → 0.2085`, Brier `0.0881 → 0.1182`, ECE `0.0795 → 0.1159`.
-  - `Qwen3.5-2B/r2_a4` на `explicit_refund`: NLL `0.1440 → 0.2244`, Brier `0.0921 → 0.1282`, ECE `0.0790 → 0.0964`.
-  - `Qwen3.5-0.8B/r32_a16` на `unknown_operation`: NLL `0.0778 → 0.1209`, Brier `0.0511 → 0.0648`, ECE `0.0226 → 0.0613`.
+- **Where calibration did not improve on test**: on small binary subtasks (`n=28`) where the model already had high accuracy and low raw NLL, a global temperature `T > 2` over-smoothed confidence and worsened NLL/Brier/ECE:
+  - `Qwen3.5-2B/r2_a4` on `unknown_operation`: NLL `0.1456 → 0.2085`, Brier `0.0881 → 0.1182`, ECE `0.0795 → 0.1159`.
+  - `Qwen3.5-2B/r2_a4` on `explicit_refund`: NLL `0.1440 → 0.2244`, Brier `0.0921 → 0.1282`, ECE `0.0790 → 0.0964`.
+  - `Qwen3.5-0.8B/r32_a16` on `unknown_operation`: NLL `0.0778 → 0.1209`, Brier `0.0511 → 0.0648`, ECE `0.0226 → 0.0613`.
 
-## 3. Таблиця інтервалів впевненості (Reliability Bins) на `test / all`
+## 3. Reliability Bins Table on `test / all`
 
 ### `1:Qwen3.5-2B/r2_a4`
 
-| Mode | Інтервал | N | Mean Confidence | Observed Accuracy |
+| Mode | Bin | N | Mean Confidence | Observed Accuracy |
 |---|---|---:|---:|---:|
 | calibrated | [0.1, 0.2) | 1 | 0.1767 | 0.0000 |
 | calibrated | [0.2, 0.3) | 4 | 0.2609 | 0.2500 |
@@ -80,7 +80,7 @@
 
 ### `2:Qwen3.5-0.8B/Bank_Decider_0.8b_results/r32_a16`
 
-| Mode | Інтервал | N | Mean Confidence | Observed Accuracy |
+| Mode | Bin | N | Mean Confidence | Observed Accuracy |
 |---|---|---:|---:|---:|
 | calibrated | [0.1, 0.2) | 17 | 0.1657 | 0.2941 |
 | calibrated | [0.2, 0.3) | 16 | 0.2471 | 0.1875 |
